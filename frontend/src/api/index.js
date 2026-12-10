@@ -30,6 +30,11 @@ export const examApi = {
   result: recordId => request.get(`/exam/result/${recordId}`)
 }
 
+export const wrongBookApi = {
+  list: params => request.get('/wrong-book', { params }),
+  types: () => request.get('/wrong-book/types')
+}
+
 export const recordApi = {
   page: params => request.get('/admin/records', { params }),
   summary: paperId => request.get('/admin/records/summary', { params: { paperId } })

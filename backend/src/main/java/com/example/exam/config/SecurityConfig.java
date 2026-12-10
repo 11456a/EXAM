@@ -59,6 +59,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "TEACHER")
                 // 考试作答：学生与教师均可
                 .requestMatchers("/api/exam/**").hasAnyRole("STUDENT", "TEACHER", "ADMIN")
+                // 错题本：三类角色均可访问（学生仅可见自己的错题）
+                .requestMatchers("/api/wrong-book/**").hasAnyRole("STUDENT", "TEACHER", "ADMIN")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

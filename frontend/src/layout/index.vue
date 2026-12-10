@@ -30,6 +30,7 @@ const allMenus = [
   { path: '/questions', title: '题目管理', roles: ['ADMIN','TEACHER'] },
   { path: '/papers', title: '试卷管理', roles: ['ADMIN','TEACHER'] },
   { path: '/exams', title: '在线考试', roles: ['STUDENT','TEACHER','ADMIN'] },
+  { path: '/wrong-book', title: '错题本', roles: ['STUDENT','TEACHER','ADMIN'] },
   { path: '/records', title: '成绩统计', roles: ['ADMIN','TEACHER'] },
   { path: '/users', title: '用户管理', roles: ['ADMIN'] }
 ]

@@ -11,6 +11,7 @@ const routes = [
       { path: 'questions', name: 'questions', component: () => import('../views/QuestionManage.vue'), meta: { title: '题目管理', roles: ['ADMIN', 'TEACHER'] } },
       { path: 'papers', name: 'papers', component: () => import('../views/PaperManage.vue'), meta: { title: '试卷管理', roles: ['ADMIN', 'TEACHER'] } },
       { path: 'exams', name: 'exams', component: () => import('../views/Exam.vue'), meta: { title: '在线考试', roles: ['STUDENT', 'TEACHER', 'ADMIN'] } },
+      { path: 'wrong-book', name: 'wrongBook', component: () => import('../views/WrongBook.vue'), meta: { title: '错题本', roles: ['STUDENT', 'TEACHER', 'ADMIN'] } },
       { path: 'records', name: 'records', component: () => import('../views/RecordStat.vue'), meta: { title: '成绩统计', roles: ['ADMIN', 'TEACHER'] } },
       { path: 'users', name: 'users', component: () => import('../views/UserManage.vue'), meta: { title: '用户管理', roles: ['ADMIN'] } }
     ]
