@@ -84,7 +84,8 @@ const fType = t => ({ SINGLE:'单选', MULTI:'多选', JUDGE:'判断', SUBJECTIV
 
 async function load(){
   papers.value = await paperApi.list()
-  records.value = await recordApi.page({ current:1, size:20 })
+  const page = await recordApi.page({ current:1, size:20 })
+  records.value = page.records
 }
 async function start(id){
   await ElMessageBox.confirm('开始后不可重复开考，确认开始？','提示',{type:'warning'}).catch(()=>{throw 'cancel'})

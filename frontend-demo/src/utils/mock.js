@@ -75,17 +75,34 @@ let users = [
 ]
 let nextUserId = 6
 
-const records = [
+let records = [
   { recordId: 1001, paperId: 1, realName: '李同学', totalScore: 88, status: 'SUBMITTED', submitTime: '2026-12-03 16:20:11' },
   { recordId: 1002, paperId: 1, realName: '王同学', totalScore: 76, status: 'SUBMITTED', submitTime: '2026-12-03 16:25:40' },
   { recordId: 1003, paperId: 2, realName: '李同学', totalScore: 92, status: 'SUBMITTED', submitTime: '2026-12-03 17:02:15' },
   { recordId: 1004, paperId: 1, realName: '赵同学', totalScore: 0, status: 'OVERDUE', submitTime: '2026-12-03 18:00:00' }
 ]
+let nextRecordId = 1005
+let currentRealName = '李同学'
+const recordMeta = {} // 运行时考试 recordId -> { paperId, realName }，交卷后据此写入成绩记录
 
-const summary = [
-  { paperId: 1, count: 3, avgScore: 82, maxScore: 88, minScore: 76 },
-  { paperId: 2, count: 1, avgScore: 92, maxScore: 92, minScore: 92 }
-]
+// 按试卷动态聚合：参考人数含全部记录，平均分/最高分/最低分只统计已提交的有效成绩
+const calcSummary = () => {
+  const map = {}
+  records.forEach(r => {
+    if (!map[r.paperId]) map[r.paperId] = { paperId: r.paperId, count: 0, scores: [] }
+    map[r.paperId].count++
+    if (r.status === 'SUBMITTED' && typeof r.totalScore === 'number') map[r.paperId].scores.push(r.totalScore)
+  })
+  return Object.keys(map).sort((a, b) => a - b).map(k => {
+    const g = map[k], s = g.scores
+    return {
+      paperId: Number(k), count: g.count,
+      avgScore: s.length ? Math.round(s.reduce((a, b) => a + b, 0) / s.length * 100) / 100 : 0,
+      maxScore: s.length ? Math.max(...s) : 0,
+      minScore: s.length ? Math.min(...s) : 0
+    }
+  })
+}
 
 // ---------------- 错题本数据 ----------------
 // 预置几道错题覆盖四种题型，交卷后新错题会自动累积进来
@@ -148,6 +165,7 @@ export async function mockResponse(method, url, params, body) {
     if (!b.username || !b.password) return { code: 400, message: '请输入账号和密码', data: null }
     const user = users.find(x => x.username === b.username) || { username: b.username, realName: '演示用户', role: 'ADMIN' }
     currentRole = user.role
+    currentRealName = user.realName || '演示考生'
     return ok({ token: 'demo-token-' + Date.now(), username: user.username, role: user.role, realName: user.realName })
   }
   if (m === 'post' && u === '/auth/logout') return ok(true)
@@ -233,8 +251,10 @@ export async function mockResponse(method, url, params, body) {
     const pid = Number(u.split('/').pop())
     const pool = questions.filter(q => q.type !== 'SUBJECTIVE')
     const selected = pool.slice(0, 8)
+    const recId = nextRecordId++
+    recordMeta[recId] = { paperId: pid, realName: currentRealName }
     return ok({
-      recordId: 9000 + Math.floor(Math.random() * 1000),
+      recordId: recId,
       paperName: papers.find(p => p.id === pid)?.name || '在线考试',
       totalScore: selected.reduce((s, q) => s + q.score, 0),
       endTime: new Date(Date.now() + 45 * 60 * 1000).toISOString(),
@@ -265,6 +285,16 @@ export async function mockResponse(method, url, params, body) {
     }
     // 交卷后错题自动进入错题本
     details.forEach(d => addWrong({ ...d, lastWrongTime: submitTime, paperName }))
+    // 交卷后写入考试记录，成绩统计页据此实时聚合
+    const recId = b.recordId || nextRecordId++
+    const meta = recordMeta[recId] || {}
+    const pid = meta.paperId || Number(b.paperId) || 1
+    records.unshift({
+      recordId: recId, paperId: pid,
+      realName: meta.realName || currentRealName || '演示考生',
+      totalScore: objective + subjective, status: 'SUBMITTED', submitTime
+    })
+    delete recordMeta[recId]
     return ok({ paperName, totalScore: objective + subjective, objectiveScore: objective, subjectiveScore: subjective, submitTime, details })
   }
   if (m === 'get' && /^\/exam\/result\/\d+$/.test(u)) {
@@ -280,7 +310,7 @@ export async function mockResponse(method, url, params, body) {
     const current = params?.current || 1, size = params?.size || 10
     return ok({ records: records.slice((current - 1) * size, current * size), total: records.length })
   }
-  if (m === 'get' && u === '/admin/records/summary') return ok(summary)
+  if (m === 'get' && u === '/admin/records/summary') return ok(calcSummary())
 
   // 错题本
   if (m === 'get' && u === '/wrong-book/types') return ok(wrongTypeStats())
