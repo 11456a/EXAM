@@ -118,3 +118,43 @@ INSERT IGNORE INTO sys_user (username, password_hash, real_name, role) VALUES
 ('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVEFDa', '管理员', 'ADMIN'),
 ('teacher', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVEFDa', '教师甲', 'TEACHER'),
 ('student01', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVEFDa', '考生甲', 'STUDENT');
+
+-- 初始题目分类
+INSERT IGNORE INTO question_category (id, name, parent_id, sort) VALUES
+(1, '计算机基础', 0, 1), (2, 'Java 编程', 0, 2), (3, '数据库', 0, 3),
+(4, '计算机网络', 0, 4), (5, '软件工程', 0, 5);
+
+-- 初始题目（四种题型：SINGLE 单选 / MULTI 多选 / JUDGE 判断 / SUBJECTIVE 主观）
+-- 答案规范：单选 A-D；多选 ABD；判断题正确=A、错误=B；主观题用 | 分隔评分要点
+-- 所有题目均为虚拟教学数据，不含真实学生信息
+INSERT IGNORE INTO question (category_id, type, stem, options_json, answer, analysis, score, stem_md5, difficulty) VALUES
+(1,'SINGLE','计算机中负责解释和执行指令的部件是？',JSON_ARRAY('运算器','控制器','中央处理器(CPU)','存储器'),'C','CPU 由运算器和控制器组成，负责解释和执行指令。',2.00,MD5('计算机中负责解释和执行指令的部件是？'),1),
+(2,'SINGLE','Java 中下列哪个关键字用于定义常量？',JSON_ARRAY('static','final','const','volatile'),'B','final 修饰的变量一旦赋值不可更改。',2.00,MD5('Java 中下列哪个关键字用于定义常量？'),1),
+(2,'MULTI','以下哪些是 Java 的基本数据类型？',JSON_ARRAY('int','String','boolean','double'),'ACD','String 是引用类型，其余为基本类型。',3.00,MD5('以下哪些是 Java 的基本数据类型？'),2),
+(3,'JUDGE','关系数据库中，主键允许为空值。',JSON_ARRAY('正确','错误'),'B','主键必须唯一且非空。',2.00,MD5('关系数据库中，主键允许为空值。'),1),
+(3,'SINGLE','SQL 中用于查询数据的语句是？',JSON_ARRAY('INSERT','UPDATE','SELECT','DELETE'),'C','SELECT 用于数据查询。',2.00,MD5('SQL 中用于查询数据的语句是？'),1),
+(4,'SINGLE','TCP 协议工作在 OSI 模型的哪一层？',JSON_ARRAY('网络层','传输层','会话层','应用层'),'B','TCP 是传输层协议。',2.00,MD5('TCP 协议工作在 OSI 模型的哪一层？'),2),
+(4,'MULTI','以下属于网络层协议的有？',JSON_ARRAY('IP','ICMP','HTTP','ARP'),'ABD','HTTP 属于应用层协议。',3.00,MD5('以下属于网络层协议的有？'),2),
+(5,'JUDGE','软件的生命周期包括需求分析、设计、编码、测试和维护。',JSON_ARRAY('正确','错误'),'A','这是软件生命周期的基本阶段划分。',2.00,MD5('软件的生命周期包括需求分析、设计、编码、测试和维护。'),1),
+(2,'SINGLE','Spring Boot 默认的内置 Web 服务器是？',JSON_ARRAY('Tomcat','Jetty','Undertow','Netty'),'A','spring-boot-starter-web 默认集成 Tomcat。',2.00,MD5('Spring Boot 默认的内置 Web 服务器是？'),2),
+(5,'SUBJECTIVE','简述面向对象编程的三大基本特性。',NULL,'封装|继承|多态','封装隐藏内部细节，继承实现代码复用，多态支持同一接口不同实现。',10.00,MD5('简述面向对象编程的三大基本特性。'),3),
+(1,'SINGLE','1 字节(Byte)等于多少位(bit)？',JSON_ARRAY('4','8','16','32'),'B','1 Byte = 8 bit。',2.00,MD5('1 字节(Byte)等于多少位(bit)？'),1),
+(3,'SINGLE','MySQL 中用于创建索引的语句是？',JSON_ARRAY('CREATE INDEX','MAKE INDEX','NEW INDEX','ADD KEY'),'A','MySQL 使用 CREATE INDEX 创建索引。',2.00,MD5('MySQL 中用于创建索引的语句是？'),2),
+(1,'MULTI','以下属于操作系统的有？',JSON_ARRAY('Windows','Linux','MySQL','macOS'),'ABD','MySQL 是数据库管理系统。',3.00,MD5('以下属于操作系统的有？'),1),
+(4,'JUDGE','IP 地址 127.0.0.1 表示本机回环地址。',JSON_ARRAY('正确','错误'),'A','127.0.0.1 是本地回环地址。',2.00,MD5('IP 地址 127.0.0.1 表示本机回环地址。'),1),
+(2,'SINGLE','下列哪个集合类允许存放 null 键？',JSON_ARRAY('HashMap','Hashtable','TreeMap','ConcurrentHashMap'),'A','HashMap 允许一个 null 键。',2.00,MD5('下列哪个集合类允许存放 null 键？'),3),
+(4,'SINGLE','在计算机网络中，负责路径选择和数据包转发的设备是？',JSON_ARRAY('交换机','路由器','集线器','网卡'),'B','路由器工作在网络层，负责路径选择与数据包转发。',2.00,MD5('在计算机网络中，负责路径选择和数据包转发的设备是？'),1),
+(2,'SINGLE','下列哪一项不是面向对象的三大基本特征？',JSON_ARRAY('封装','继承','多态','递归'),'D','面向对象三大特征是封装、继承、多态；递归是算法概念。',2.00,MD5('下列哪一项不是面向对象的三大基本特征？'),2),
+(3,'SINGLE','在关系数据库中，用于保证实体完整性的约束是？',JSON_ARRAY('主键约束','外键约束','检查约束','默认值约束'),'A','主键约束保证实体完整性，外键保证参照完整性。',2.00,MD5('在关系数据库中，用于保证实体完整性的约束是？'),2),
+(1,'MULTI','以下哪些属于计算机硬件？',JSON_ARRAY('CPU','内存','操作系统','硬盘'),'ABD','操作系统是系统软件，其余为硬件。',3.00,MD5('以下哪些属于计算机硬件？'),1),
+(2,'MULTI','以下哪些是 Java 中的引用类型？',JSON_ARRAY('类','接口','数组','int'),'ABC','int 是基本数据类型，类、接口、数组为引用类型。',3.00,MD5('以下哪些是 Java 中的引用类型？'),2),
+(3,'MULTI','以下哪些是关系型数据库？',JSON_ARRAY('MySQL','PostgreSQL','Oracle','Redis'),'ABC','Redis 是键值型非关系数据库。',3.00,MD5('以下哪些是关系型数据库？'),1),
+(5,'MULTI','以下哪些属于软件开发生命周期阶段？',JSON_ARRAY('需求分析','系统设计','编码实现','硬件采购'),'ABC','硬件采购不属于软件生命周期标准阶段。',3.00,MD5('以下哪些属于软件开发生命周期阶段？'),1),
+(1,'JUDGE','栈是一种先进先出（FIFO）的数据结构。',JSON_ARRAY('正确','错误'),'B','栈是后进先出（LIFO），队列才是先进先出。',2.00,MD5('栈是一种先进先出（FIFO）的数据结构。'),1),
+(2,'JUDGE','在 Java 中，String 对象一旦创建其内容不可改变。',JSON_ARRAY('正确','错误'),'A','String 是不可变对象。',2.00,MD5('在 Java 中，String 对象一旦创建其内容不可改变。'),2),
+(3,'JUDGE','数据库事务具有原子性、一致性、隔离性、持久性四个特性。',JSON_ARRAY('正确','错误'),'A','即事务的 ACID 四大特性。',2.00,MD5('数据库事务具有原子性、一致性、隔离性、持久性四个特性。'),1),
+(4,'JUDGE','TCP 是面向连接的可靠传输协议。',JSON_ARRAY('正确','错误'),'A','TCP 面向连接且提供可靠传输，UDP 为无连接不可靠传输。',2.00,MD5('TCP 是面向连接的可靠传输协议。'),1),
+(3,'SUBJECTIVE','简述数据库索引的作用及其代价。',NULL,'提高查询速度|占用额外存储空间|降低写入性能','索引类似书的目录，可加速查询，但会占用额外空间并拖慢写入。',5.00,MD5('简述数据库索引的作用及其代价。'),2),
+(5,'SUBJECTIVE','简述单元测试在软件开发中的作用。',NULL,'验证代码正确性|及早发现缺陷|便于回归测试','单元测试验证最小功能单元的正确性，能早期发现缺陷并支撑回归测试。',5.00,MD5('简述单元测试在软件开发中的作用。'),2),
+(4,'SUBJECTIVE','简述 HTTP 协议中 GET 与 POST 请求的主要区别。',NULL,'GET参数在URL|POST参数在请求体|GET用于查询|POST用于提交','GET 参数附在 URL 后多用于查询，POST 参数放在请求体中多用于提交数据。',5.00,MD5('简述 HTTP 协议中 GET 与 POST 请求的主要区别。'),2),
+(2,'SUBJECTIVE','简述面向对象中封装的意义。',NULL,'隐藏内部实现|提供统一接口|提高安全性','封装隐藏对象内部细节，仅对外暴露统一接口，降低耦合、提高安全性。',5.00,MD5('简述面向对象中封装的意义。'),2);

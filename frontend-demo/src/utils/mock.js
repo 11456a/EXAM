@@ -28,9 +28,25 @@ let questions = [
   { id: 12, type: 'SINGLE', categoryId: 3, stem: 'MySQL 中用于创建索引的语句是？', optionsJson: JSON.stringify(['CREATE INDEX', 'MAKE INDEX', 'NEW INDEX', 'ADD KEY']), answer: 'A', analysis: 'CREATE INDEX 用于创建索引。', score: 2, difficulty: 2 },
   { id: 13, type: 'MULTI', categoryId: 1, stem: '以下属于操作系统的有？', optionsJson: JSON.stringify(['Windows', 'Linux', 'MySQL', 'macOS']), answer: 'ABD', analysis: 'MySQL 是数据库管理系统。', score: 3, difficulty: 1 },
   { id: 14, type: 'JUDGE', categoryId: 4, stem: 'IP 地址 127.0.0.1 表示本机回环地址。', optionsJson: JSON.stringify(['正确', '错误']), answer: 'A', analysis: '127.0.0.1 是本地回环地址。', score: 2, difficulty: 1 },
-  { id: 15, type: 'SINGLE', categoryId: 2, stem: '下列哪个集合类允许存放 null 键？', optionsJson: JSON.stringify(['HashMap', 'Hashtable', 'TreeMap', 'ConcurrentHashMap']), answer: 'A', analysis: 'HashMap 允许一个 null 键。', score: 2, difficulty: 3 }
+  { id: 15, type: 'SINGLE', categoryId: 2, stem: '下列哪个集合类允许存放 null 键？', optionsJson: JSON.stringify(['HashMap', 'Hashtable', 'TreeMap', 'ConcurrentHashMap']), answer: 'A', analysis: 'HashMap 允许一个 null 键。', score: 2, difficulty: 3 },
+  // ---- 以下为补充的各类型题目 ----
+  { id: 16, type: 'SINGLE', categoryId: 4, stem: '在计算机网络中，负责路径选择和数据包转发的设备是？', optionsJson: JSON.stringify(['交换机', '路由器', '集线器', '网卡']), answer: 'B', analysis: '路由器工作在网络层，负责路径选择与数据包转发。', score: 2, difficulty: 1 },
+  { id: 17, type: 'SINGLE', categoryId: 2, stem: '下列哪一项不是面向对象的三大基本特征？', optionsJson: JSON.stringify(['封装', '继承', '多态', '递归']), answer: 'D', analysis: '面向对象三大特征是封装、继承、多态；递归属于算法概念。', score: 2, difficulty: 2 },
+  { id: 18, type: 'SINGLE', categoryId: 3, stem: '关系数据库中，用于保证实体完整性的约束是？', optionsJson: JSON.stringify(['主键约束', '外键约束', '检查约束', '默认值约束']), answer: 'A', analysis: '主键约束保证实体完整性，外键约束保证参照完整性。', score: 2, difficulty: 2 },
+  { id: 19, type: 'MULTI', categoryId: 1, stem: '以下属于计算机硬件的有？', optionsJson: JSON.stringify(['CPU', '内存', '操作系统', '硬盘']), answer: 'ABD', analysis: '操作系统属于系统软件，其余三项为硬件。', score: 3, difficulty: 1 },
+  { id: 20, type: 'MULTI', categoryId: 2, stem: '以下属于 Java 引用类型的有？', optionsJson: JSON.stringify(['类', '接口', '数组', 'int']), answer: 'ABC', analysis: 'int 是基本数据类型，类、接口、数组均为引用类型。', score: 3, difficulty: 2 },
+  { id: 21, type: 'MULTI', categoryId: 3, stem: '以下属于关系型数据库的有？', optionsJson: JSON.stringify(['MySQL', 'PostgreSQL', 'Oracle', 'Redis']), answer: 'ABC', analysis: 'Redis 是键值型非关系数据库，其余为关系型数据库。', score: 3, difficulty: 1 },
+  { id: 22, type: 'MULTI', categoryId: 5, stem: '以下属于软件开发生命周期阶段的有？', optionsJson: JSON.stringify(['需求分析', '系统设计', '编码实现', '硬件采购']), answer: 'ABC', analysis: '硬件采购不属于软件开发生命周期的标准阶段。', score: 3, difficulty: 1 },
+  { id: 23, type: 'JUDGE', categoryId: 1, stem: '栈是一种先进先出（FIFO）的数据结构。', optionsJson: JSON.stringify(['正确', '错误']), answer: 'B', analysis: '栈是后进先出（LIFO），队列才是先进先出。', score: 2, difficulty: 1 },
+  { id: 24, type: 'JUDGE', categoryId: 2, stem: '在 Java 中，String 对象一旦创建，其内容不可改变。', optionsJson: JSON.stringify(['正确', '错误']), answer: 'A', analysis: 'String 是不可变对象，对字符串的修改会生成新对象。', score: 2, difficulty: 2 },
+  { id: 25, type: 'JUDGE', categoryId: 3, stem: '数据库事务具有原子性、一致性、隔离性、持久性四个特性。', optionsJson: JSON.stringify(['正确', '错误']), answer: 'A', analysis: '即 ACID 四大特性。', score: 2, difficulty: 1 },
+  { id: 26, type: 'JUDGE', categoryId: 4, stem: 'TCP 是面向连接的可靠传输协议。', optionsJson: JSON.stringify(['正确', '错误']), answer: 'A', analysis: 'TCP 面向连接且提供可靠传输，UDP 为无连接不可靠传输。', score: 2, difficulty: 1 },
+  { id: 27, type: 'SUBJECTIVE', categoryId: 3, stem: '简述数据库索引的作用及其代价。', optionsJson: JSON.stringify([]), answer: '提高查询速度|占用额外存储空间|降低写入性能', analysis: '索引类似书的目录，可加速查询，但会占用额外空间并拖慢写入。', score: 5, difficulty: 2 },
+  { id: 28, type: 'SUBJECTIVE', categoryId: 5, stem: '简述单元测试在软件开发中的作用。', optionsJson: JSON.stringify([]), answer: '验证代码正确性|及早发现缺陷|便于回归测试', analysis: '单元测试针对最小功能单元验证正确性，能在早期发现缺陷，并支撑回归测试。', score: 5, difficulty: 2 },
+  { id: 29, type: 'SUBJECTIVE', categoryId: 4, stem: '简述 HTTP 协议中 GET 与 POST 请求的主要区别。', optionsJson: JSON.stringify([]), answer: 'GET参数在URL|POST参数在请求体|GET用于查询|POST用于提交', analysis: 'GET 参数附在 URL 后且多用于查询，POST 参数放在请求体中且多用于提交数据。', score: 5, difficulty: 2 },
+  { id: 30, type: 'SUBJECTIVE', categoryId: 2, stem: '简述面向对象中封装的意义。', optionsJson: JSON.stringify([]), answer: '隐藏内部实现|提供统一接口|提高安全性', analysis: '封装隐藏对象内部细节，仅对外暴露统一接口，从而降低耦合、提高安全性。', score: 5, difficulty: 2 }
 ]
-let nextQuestionId = 16
+let nextQuestionId = 31
 
 let papers = [
   { id: 1, name: '计算机综合知识测试卷', totalScore: 100, durationMinutes: 60, status: 1, createdAt: '2026-12-02 10:30:00' },
