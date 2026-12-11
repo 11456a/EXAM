@@ -11,9 +11,11 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "题目管理", description = "分类维护、增删改查、批量导入")
@@ -38,6 +40,14 @@ public class QuestionController {
     @PostMapping
     public Result<Void> save(@Valid @RequestBody QuestionSaveRequest req) {
         questionService.save(req);
+        return Result.ok();
+    }
+
+    @Operation(summary = "修改题目分值（仅教师/管理员）")
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
+    @PutMapping("/{id}/score")
+    public Result<Void> updateScore(@PathVariable Long id, @RequestParam BigDecimal score) {
+        questionService.updateScore(id, score);
         return Result.ok();
     }
 

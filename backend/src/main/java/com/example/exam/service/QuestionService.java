@@ -46,6 +46,22 @@ public class QuestionService extends ServiceImpl<QuestionMapper, Question> {
         return page(new Page<>(current == null ? 1 : current, size == null ? 10 : size), q);
     }
 
+    /** 修改题目分值（教师/管理员）：仅更新分值字段，带范围校验 */
+    public void updateScore(Long id, BigDecimal score) {
+        if (id == null) throw new BusinessException(400, "题目 ID 不能为空");
+        if (score == null || score.compareTo(BigDecimal.ZERO) < 0) {
+            throw new BusinessException(400, "分值必须大于等于 0");
+        }
+        Question q = baseMapper.selectById(id);
+        if (q == null || Integer.valueOf(1).equals(q.getDeleted())) {
+            throw new BusinessException(404, "题目不存在");
+        }
+        Question upd = new Question();
+        upd.setId(id);
+        upd.setScore(score);
+        baseMapper.updateById(upd);
+    }
+
     /** 新增/编辑题目：题干 MD5 唯一，拦截重复题干 */
     @Transactional(rollbackFor = Exception.class)
     public void save(QuestionSaveRequest req) {

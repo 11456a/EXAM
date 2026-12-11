@@ -10,6 +10,7 @@ export const questionApi = {
   list: params => request.get('/admin/questions', { params }),
   save: data => request.post('/admin/questions', data),
   remove: id => request.delete(`/admin/questions/${id}`),
+  updateScore: (id, score) => request.put(`/admin/questions/${id}/score`, null, { params: { score } }),
   importCsv: file => {
     const form = new FormData()
     form.append('file', file)
@@ -21,7 +22,8 @@ export const questionApi = {
 
 export const paperApi = {
   list: () => request.get('/admin/papers'),
-  generate: data => request.post('/admin/papers/generate', data)
+  generate: data => request.post('/admin/papers/generate', data),
+  remove: id => request.delete(`/admin/papers/${id}`)
 }
 
 export const examApi = {

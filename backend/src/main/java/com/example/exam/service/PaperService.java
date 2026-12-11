@@ -131,4 +131,20 @@ public class PaperService extends ServiceImpl<PaperMapper, Paper> {
         return baseMapper.selectList(new LambdaQueryWrapper<Paper>()
                 .eq(Paper::getDeleted, 0).orderByDesc(Paper::getId));
     }
+
+    /** 删除试卷（管理员）：逻辑删除试卷，并清理试卷-题目关联，防止残留 */
+    @Transactional(rollbackFor = Exception.class)
+    public void deletePaper(Long id) {
+        if (id == null) throw new BusinessException(400, "试卷 ID 不能为空");
+        Paper paper = baseMapper.selectById(id);
+        if (paper == null || Integer.valueOf(1).equals(paper.getDeleted())) {
+            throw new BusinessException(404, "试卷不存在");
+        }
+        Paper upd = new Paper();
+        upd.setId(id);
+        upd.setDeleted(1);
+        baseMapper.updateById(upd);
+        paperQuestionMapper.delete(new LambdaQueryWrapper<PaperQuestion>()
+                .eq(PaperQuestion::getPaperId, id));
+    }
 }

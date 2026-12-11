@@ -8,8 +8,8 @@
       <el-table-column prop="durationMinutes" label="时长(分钟)" width="110"/>
       <el-table-column prop="status" label="状态" width="90" :formatter="r=>r.status===1?'已发布':'草稿'"/>
       <el-table-column prop="createdAt" label="创建时间" width="180"/>
-      <el-table-column label="操作" width="120">
-        <template #default="{row}"><el-button link type="primary" @click="$router.push('/exams')">去考试</el-button></template>
+      <el-table-column label="操作" width="180">
+        <template #default="{row}"><el-button link type="primary" @click="$router.push('/exams')">去考试</el-button><el-button v-if="isAdmin" link type="danger" @click="remove(row.id)">删除</el-button></template>
       </el-table-column>
     </el-table>
 
@@ -46,13 +46,18 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { paperApi } from '../api'
 
 const papers = ref([]), dialog = ref(false)
+const isAdmin = localStorage.getItem('role') === 'ADMIN'
 const form = reactive({ name:'', totalScore:100, durationMinutes:60, rules:[{type:'SINGLE',count:10,score:2},{type:'MULTI',count:10,score:3},{type:'JUDGE',count:10,score:2},{type:'SUBJECTIVE',count:5,score:10}] })
 const ruleSum = computed(()=> form.rules.reduce((s,r)=> s + (r.count||0)*(r.score||0), 0))
 async function load(){ papers.value = await paperApi.list() }
+async function remove(id) {
+  await ElMessageBox.confirm('确认删除该试卷？删除后不可恢复。', '提示', { type: 'warning' }).catch(()=>{})
+  try { await paperApi.remove(id); ElMessage.success('试卷已删除'); load() } catch(e){}
+}
 async function generate(){
   try { const id = await paperApi.generate(form); ElMessage.success(`组卷成功，试卷ID=${id}`); dialog.value=false; load() }
   catch(e){}

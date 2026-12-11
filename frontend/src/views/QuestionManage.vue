@@ -23,9 +23,14 @@
       <el-table-column prop="id" label="ID" width="80"/>
       <el-table-column prop="type" label="题型" width="100" :formatter="fType"/>
       <el-table-column prop="stem" label="题干" show-overflow-tooltip/>
-      <el-table-column prop="score" label="分值" width="80"/>
+      <el-table-column label="分值" width="130">
+        <template #default="{row}">
+          <span>{{ row.score }}</span>
+          <el-button v-if="canEditScore" link type="warning" size="small" style="margin-left:4px" @click="openScore(row)">改分</el-button>
+        </template>
+      </el-table-column>
       <el-table-column prop="difficulty" label="难度" width="80"/>
-      <el-table-column label="操作" width="140">
+      <el-table-column label="操作" width="200">
         <template #default="{row}">
           <el-button link type="primary" @click="openDialog(row)">编辑</el-button>
           <el-button link type="danger" @click="remove(row.id)">删除</el-button>
@@ -53,6 +58,14 @@
       <template #footer><el-button @click="dialog=false">取消</el-button><el-button type="primary" @click="save">确定</el-button></template>
     </el-dialog>
 
+    <el-dialog v-model="scoreDialog" title="修改题目分值" width="360px">
+      <div style="margin-bottom:8px;color:#606266;font-size:13px">{{ scoreTarget?.stem }}</div>
+      <el-form label-width="70px">
+        <el-form-item label="新分值"><el-input-number v-model="newScore" :min="0" :precision="2" :step="0.5" style="width:180px"/></el-form-item>
+      </el-form>
+      <template #footer><el-button @click="scoreDialog=false">取消</el-button><el-button type="primary" @click="saveScore">确定修改</el-button></template>
+    </el-dialog>
+
     <el-dialog v-model="catDialog" title="分类维护" width="420px">
       <el-list>
         <div v-for="c in categories" :key="c.id" class="cat-row">
@@ -76,6 +89,9 @@ const list = ref([]), total = ref(0), loading = ref(false), categories = ref([])
 const query = reactive({ current:1, size:10, type:null, categoryId:null, keyword:'' })
 const dialog = ref(false), catDialog = ref(false), newCategory = ref(''), optionsText = ref('')
 const form = reactive({ id:null, type:'SINGLE', categoryId:null, stem:'', options:[], answer:'', analysis:'', score:1 })
+const role = localStorage.getItem('role') || ''
+const canEditScore = ['ADMIN','TEACHER'].includes(role)
+const scoreDialog = ref(false), scoreTarget = ref(null), newScore = ref(0)
 
 const fType = r => ({ SINGLE:'单选', MULTI:'多选', JUDGE:'判断', SUBJECTIVE:'主观题' }[r.type] || r.type)
 async function load() {
@@ -88,6 +104,17 @@ function openDialog(row) {
   Object.assign(form, row ? { ...row } : { id:null, type:'SINGLE', categoryId:null, stem:'', answer:'', analysis:'', score:1 })
   optionsText.value = row?.optionsJson ? JSON.parse(row.optionsJson).join('|') : ''
   dialog.value = true
+}
+function openScore(row) {
+  scoreTarget.value = row
+  newScore.value = Number(row.score) || 0
+  scoreDialog.value = true
+}
+async function saveScore() {
+  try {
+    await questionApi.updateScore(scoreTarget.value.id, newScore.value)
+    ElMessage.success('分值已修改'); scoreDialog.value = false; load()
+  } catch(e){}
 }
 async function save() {
   form.options = optionsText.value ? optionsText.value.split('|') : []

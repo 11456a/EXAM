@@ -44,9 +44,21 @@ let questions = [
   { id: 27, type: 'SUBJECTIVE', categoryId: 3, stem: '简述数据库索引的作用及其代价。', optionsJson: JSON.stringify([]), answer: '提高查询速度|占用额外存储空间|降低写入性能', analysis: '索引类似书的目录，可加速查询，但会占用额外空间并拖慢写入。', score: 5, difficulty: 2 },
   { id: 28, type: 'SUBJECTIVE', categoryId: 5, stem: '简述单元测试在软件开发中的作用。', optionsJson: JSON.stringify([]), answer: '验证代码正确性|及早发现缺陷|便于回归测试', analysis: '单元测试针对最小功能单元验证正确性，能在早期发现缺陷，并支撑回归测试。', score: 5, difficulty: 2 },
   { id: 29, type: 'SUBJECTIVE', categoryId: 4, stem: '简述 HTTP 协议中 GET 与 POST 请求的主要区别。', optionsJson: JSON.stringify([]), answer: 'GET参数在URL|POST参数在请求体|GET用于查询|POST用于提交', analysis: 'GET 参数附在 URL 后且多用于查询，POST 参数放在请求体中且多用于提交数据。', score: 5, difficulty: 2 },
-  { id: 30, type: 'SUBJECTIVE', categoryId: 2, stem: '简述面向对象中封装的意义。', optionsJson: JSON.stringify([]), answer: '隐藏内部实现|提供统一接口|提高安全性', analysis: '封装隐藏对象内部细节，仅对外暴露统一接口，从而降低耦合、提高安全性。', score: 5, difficulty: 2 }
+  { id: 30, type: 'SUBJECTIVE', categoryId: 2, stem: '简述面向对象中封装的意义。', optionsJson: JSON.stringify([]), answer: '隐藏内部实现|提供统一接口|提高安全性', analysis: '封装隐藏对象内部细节，仅对外暴露统一接口，从而降低耦合、提高安全性。', score: 5, difficulty: 2 },
+  { id: 31, type: 'SINGLE', categoryId: 1, stem: '在操作系统中，负责管理内存资源的模块是？', optionsJson: JSON.stringify(["内存管理", "进程调度", "文件系统", "设备管理"]), answer: 'A', analysis: '内存管理模块负责内存的分配与回收。', score: 2, difficulty: 2 },
+  { id: 32, type: 'SINGLE', categoryId: 2, stem: 'Java 中用于创建对象的关键字是？', optionsJson: JSON.stringify(["new", "create", "make", "instance"]), answer: 'A', analysis: 'new 关键字用于实例化对象并调用构造方法。', score: 2, difficulty: 1 },
+  { id: 33, type: 'SINGLE', categoryId: 3, stem: 'SQL 中对查询结果进行排序的子句是？', optionsJson: JSON.stringify(["GROUP BY", "ORDER BY", "WHERE", "HAVING"]), answer: 'B', analysis: 'ORDER BY 用于对结果集排序，默认为升序。', score: 2, difficulty: 1 },
+  { id: 34, type: 'MULTI', categoryId: 1, stem: '以下属于计算机输入设备的有？', optionsJson: JSON.stringify(["键盘", "鼠标", "显示器", "扫描仪"]), answer: 'ABD', analysis: '显示器是输出设备，其余为输入设备。', score: 3, difficulty: 1 },
+  { id: 35, type: 'MULTI', categoryId: 2, stem: '以下哪些是 Java 中的访问修饰符？', optionsJson: JSON.stringify(["public", "private", "protected", "friend"]), answer: 'ABC', analysis: 'Java 访问修饰符有 public/protected/private/default，无 friend。', score: 3, difficulty: 2 },
+  { id: 36, type: 'MULTI', categoryId: 5, stem: '以下属于软件测试阶段的有？', optionsJson: JSON.stringify(["单元测试", "集成测试", "系统测试", "需求分析"]), answer: 'ABC', analysis: '需求分析不属于测试阶段，测试阶段含单元/集成/系统/验收测试。', score: 3, difficulty: 2 },
+  { id: 37, type: 'JUDGE', categoryId: 1, stem: '二进制数 1010 对应的十进制数是 10。', optionsJson: JSON.stringify(["正确", "错误"]), answer: 'A', analysis: '1×8+0×4+1×2+0×1=10。', score: 2, difficulty: 1 },
+  { id: 38, type: 'JUDGE', categoryId: 3, stem: '在 SQL 中，WHERE 子句用于过滤分组后的结果。', optionsJson: JSON.stringify(["正确", "错误"]), answer: 'B', analysis: 'WHERE 过滤分组前的行，HAVING 过滤分组后的结果。', score: 2, difficulty: 2 },
+  { id: 39, type: 'JUDGE', categoryId: 4, stem: 'HTTP 协议默认使用的端口号是 80。', optionsJson: JSON.stringify(["正确", "错误"]), answer: 'A', analysis: 'HTTP 默认端口 80，HTTPS 默认端口 443。', score: 2, difficulty: 1 },
+  { id: 40, type: 'SUBJECTIVE', categoryId: 5, stem: '简述瀑布模型的主要阶段及其特点。', optionsJson: JSON.stringify([]), answer: '需求分析|系统设计|编码实现|测试维护', analysis: '瀑布模型阶段线性顺序推进，各阶段有明确的里程碑与文档产出。', score: 5, difficulty: 2 },
+  { id: 41, type: 'SUBJECTIVE', categoryId: 2, stem: '简述 Java 中异常处理的 try-catch-finally 机制。', optionsJson: JSON.stringify([]), answer: 'try捕获异常|catch处理异常|finally必执行', analysis: 'try 块放置可能异常的代码，catch 捕获并处理，finally 无论是否异常都会执行。', score: 5, difficulty: 2 },
+  { id: 42, type: 'SUBJECTIVE', categoryId: 3, stem: '简述数据库范式的目的及第一范式的要求。', optionsJson: JSON.stringify([]), answer: '减少数据冗余|避免插入删除异常|属性不可再分', analysis: '范式用于减少冗余、避免异常；第一范式要求每个属性都是不可再分的原子值。', score: 5, difficulty: 2 },
 ]
-let nextQuestionId = 31
+let nextQuestionId = 43
 
 let papers = [
   { id: 1, name: '计算机综合知识测试卷', totalScore: 100, durationMinutes: 60, status: 1, createdAt: '2026-12-02 10:30:00' },
@@ -124,6 +136,8 @@ const qToExam = q => ({
 })
 
 // ---------------- 接口分发 ----------------
+// 演示模式当前登录角色（登录时写入，用于模拟后端 @PreAuthorize 权限控制）
+let currentRole = 'ADMIN'
 export async function mockResponse(method, url, params, body) {
   const m = method.toLowerCase()
   const u = url.replace(/^\/api/, '')
@@ -133,10 +147,11 @@ export async function mockResponse(method, url, params, body) {
     const b = parseBody(body)
     if (!b.username || !b.password) return { code: 400, message: '请输入账号和密码', data: null }
     const user = users.find(x => x.username === b.username) || { username: b.username, realName: '演示用户', role: 'ADMIN' }
+    currentRole = user.role
     return ok({ token: 'demo-token-' + Date.now(), username: user.username, role: user.role, realName: user.realName })
   }
   if (m === 'post' && u === '/auth/logout') return ok(true)
-  if (m === 'get' && u === '/auth/me') return ok({ username: 'admin', realName: '系统管理员', role: 'ADMIN' })
+  if (m === 'get' && u === '/auth/me') return ok({ username: 'demo', realName: '演示用户', role: currentRole })
 
   // 题目管理
   if (m === 'get' && u === '/admin/questions') {
@@ -155,6 +170,15 @@ export async function mockResponse(method, url, params, body) {
   }
   if (m.startsWith('delete') && /^\/admin\/questions\/\d+$/.test(u)) {
     const id = Number(u.split('/').pop()); questions = questions.filter(q => q.id !== id); return ok(true)
+  }
+  if (m === 'put' && /^\/admin\/questions\/\d+\/score$/.test(u)) {
+    if (!['ADMIN','TEACHER'].includes(currentRole)) return { code: 403, message: '403 无权限修改分值', data: null }
+    const id = Number(u.split('/')[3]); const sc = Number(params?.score)
+    if (!Number.isFinite(sc) || sc < 0) return { code: 400, message: '分值必须 >= 0', data: null }
+    const q = questions.find(x => x.id === id)
+    if (!q) return { code: 404, message: '题目不存在', data: null }
+    q.score = sc
+    return ok(true)
   }
   if (m === 'post' && u === '/admin/questions/import') {
     // body 为 FormData（axios 自动包装），取出上传的 CSV 文件并解析
@@ -190,6 +214,14 @@ export async function mockResponse(method, url, params, body) {
 
   // 试卷管理
   if (m === 'get' && u === '/admin/papers') return ok(papers)
+  if (m.startsWith('delete') && /^\/admin\/papers\/\d+$/.test(u)) {
+    if (currentRole !== 'ADMIN') return { code: 403, message: '403 仅管理员可删除试卷', data: null }
+    const id = Number(u.split('/').pop())
+    const idx = papers.findIndex(p => p.id === id)
+    if (idx < 0) return { code: 404, message: '试卷不存在', data: null }
+    papers.splice(idx, 1)
+    return ok(true)
+  }
   if (m === 'post' && u === '/admin/papers/generate') {
     const b = parseBody(body)
     const p = { id: nextPaperId++, name: b.name || '新建试卷', totalScore: b.totalScore, durationMinutes: b.durationMinutes, status: 0, createdAt: nowText() }
